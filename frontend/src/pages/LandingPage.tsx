@@ -110,14 +110,14 @@ export function LandingPage() {
                 <div className="flex items-start justify-between gap-3 border-b border-border pb-4">
                   <div>
                     <p className="text-xs font-medium text-terracotta">Local Guide • Sample Plan</p>
-                    <h2 className="font-serif text-2xl text-ink mt-0.5">Velachery ↔ Anna Nagar</h2>
+                    <h2 className="font-serif text-2xl text-ink mt-0.5">Southside ↔ Midtown</h2>
                   </div>
                   <Tag tone="sage">₹960 / ₹1,000</Tag>
                 </div>
 
                 <div className="text-[13px] text-muted-strong bg-canvas rounded-control p-3.5 border border-border flex items-center justify-between">
                   <span>
-                    Midpoint: <strong className="text-ink">Nungambakkam &amp; Royapettah</strong>
+                    Midpoint: <strong className="text-ink">Central Arts District</strong>
                   </span>
                   <span>Sat • 6–9 PM</span>
                 </div>
