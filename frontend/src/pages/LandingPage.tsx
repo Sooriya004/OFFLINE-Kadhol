@@ -13,7 +13,6 @@ export function LandingPage() {
       <header className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex items-center justify-between">
         <div className="flex items-baseline gap-2.5">
           <span className="font-serif text-[26px] text-ink">OFFLINE</span>
-          <span className="text-[13px] text-muted-strong hidden sm:inline">Adults 18+</span>
         </div>
         <div className="flex items-center gap-2.5">
           {user ? (
@@ -41,7 +40,7 @@ export function LandingPage() {
           <div className="lg:col-span-7 space-y-7 pt-2">
             <Tag tone="default">
               <MapPin className="w-3.5 h-3.5 text-terracotta" />
-              Built for genuine offline connection • Adults 18+
+              Built for genuine offline connection
             </Tag>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] text-ink">
