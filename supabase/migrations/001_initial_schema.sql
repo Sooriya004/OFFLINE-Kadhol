@@ -230,6 +230,7 @@ CREATE TABLE IF NOT EXISTS ai_interviews (
     transcript JSONB NOT NULL DEFAULT '[]'::jsonb,
     summary_narrative TEXT,
     extracted_traits JSONB NOT NULL DEFAULT '{}'::jsonb,
+    completed_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -241,7 +242,7 @@ CREATE TABLE IF NOT EXISTS weekly_ai_matches (
     compatibility_score DOUBLE PRECISION NOT NULL DEFAULT 0.0,
     frequency_headline VARCHAR(220) NOT NULL,
     reasons JSONB NOT NULL DEFAULT '[]'::jsonb,
-    status VARCHAR(24) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'connected', 'passed')),
+    status VARCHAR(24) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'connected', 'dismissed', 'passed')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     next_eligible_at TIMESTAMPTZ NOT NULL
 );

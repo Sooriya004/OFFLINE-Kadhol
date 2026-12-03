@@ -3,6 +3,7 @@ import logging
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
 from app.core.config import get_settings
 from app.database.connection import Base, engine
@@ -30,6 +31,16 @@ logger = logging.getLogger("offline")
 async def lifespan(_app: FastAPI):
     settings = get_settings()
     Base.metadata.create_all(bind=engine)
+    if not settings.is_sqlite:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE ai_interviews ADD COLUMN IF NOT EXISTS completed_at TIMESTAMPTZ"))
+            conn.execute(text("ALTER TABLE weekly_ai_matches DROP CONSTRAINT IF EXISTS weekly_ai_matches_status_check"))
+            conn.execute(
+                text(
+                    "ALTER TABLE weekly_ai_matches ADD CONSTRAINT weekly_ai_matches_status_check "
+                    "CHECK (status IN ('active', 'connected', 'dismissed', 'passed'))"
+                )
+            )
     if settings.ENVIRONMENT != "test":
         seed_database_if_empty()
     logger.info(
