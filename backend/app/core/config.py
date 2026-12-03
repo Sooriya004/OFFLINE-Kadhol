@@ -63,9 +63,10 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> List[str]:
-        origins = [item.strip() for item in self.CORS_ORIGINS.split(",") if item.strip()]
-        if self.FRONTEND_URL and self.FRONTEND_URL not in origins:
-            origins.append(self.FRONTEND_URL)
+        origins = [item.strip().rstrip("/") for item in self.CORS_ORIGINS.split(",") if item.strip()]
+        fe = self.FRONTEND_URL.strip().rstrip("/")
+        if fe and fe not in origins:
+            origins.append(fe)
         return origins
 
     @property

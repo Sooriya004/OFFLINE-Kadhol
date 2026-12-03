@@ -6,6 +6,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
+COPY seed_assets ./seed_assets
 COPY pyproject.toml .
 
 EXPOSE 8000

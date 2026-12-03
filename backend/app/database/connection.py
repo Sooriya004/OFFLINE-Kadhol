@@ -15,7 +15,12 @@ class Base(DeclarativeBase):
 def _build_engine():
     settings = get_settings()
     url = settings.sqlalchemy_database_url
-    connect_args = {"check_same_thread": False, "timeout": 30} if settings.is_sqlite else {}
+    if settings.is_sqlite:
+        connect_args = {"check_same_thread": False, "timeout": 30}
+    elif url.startswith("postgresql+psycopg"):
+        connect_args = {"prepare_threshold": None}
+    else:
+        connect_args = {}
     engine = create_engine(
         url,
         connect_args=connect_args,
